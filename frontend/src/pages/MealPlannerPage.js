@@ -181,9 +181,12 @@ const MealPlannerPage = () => {
 
       {/* Add Meal Dialog */}
       <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
-        <DialogContent className="sm:max-w-md" data-testid="add-meal-dialog">
+        <DialogContent className="sm:max-w-md" data-testid="add-meal-dialog" aria-describedby="meal-description">
           <DialogHeader>
             <DialogTitle className="font-heading text-2xl">Add Meal to Planner</DialogTitle>
+            <p id="meal-description" className="sr-only">
+              Select a recipe, date, and meal type to add to your meal planner
+            </p>
           </DialogHeader>
           <div className="space-y-4">
             <div>
