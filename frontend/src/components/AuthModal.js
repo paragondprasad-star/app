@@ -35,11 +35,14 @@ export const AuthModal = ({ open, onClose }) => {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md" data-testid="auth-modal">
+      <DialogContent className="sm:max-w-md" data-testid="auth-modal" aria-describedby="auth-description">
         <DialogHeader>
           <DialogTitle className="font-heading text-2xl">
             {isLogin ? 'Welcome Back' : 'Create Account'}
           </DialogTitle>
+          <p id="auth-description" className="sr-only">
+            {isLogin ? 'Sign in to your account' : 'Create a new account to save recipes and plan meals'}
+          </p>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           {!isLogin && (
